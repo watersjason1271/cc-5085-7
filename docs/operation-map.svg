@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1240" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, system-ui, sans-serif">
+  <defs>
+    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#e11d48"/>
+    </marker>
+  </defs>
+
+  <!-- 纸面背景 -->
+  <rect x="0" y="0" width="1200" height="1240" fill="#f7f1e6"/>
+  <text x="40" y="40" font-size="27" font-weight="800" fill="#2b2118">工坊沙盘 · 两层装坯陶窑 — 操作标注图</text>
+  <text x="40" y="66" font-size="14" fill="#6b5d4f">深色框内为应用界面示意；<tspan fill="#e11d48" font-weight="800">红色粗框 = 炉温积分曲线所处位置（页面底部 ⑤ 区）</tspan>；黄色编号对应下方操作说明。</text>
+
+  <!-- ============ 应用窗口线框 ============ -->
+  <rect x="30" y="84" width="1140" height="956" rx="16" fill="#17130f" stroke="#8a765e" stroke-width="2"/>
+
+  <!-- 顶栏 -->
+  <path d="M46,84 H1154 A16,16 0 0 1 1170,100 V150 H30 V100 A16,16 0 0 1 46,84 Z" fill="#2a221a"/>
+  <circle cx="66" cy="112" r="17" fill="#3a2f28" stroke="#f0a35e" stroke-width="2"/>
+  <path d="M58 119 V107 c0-6 4-10 8-10 s8 4 8 10 v12 z" fill="none" stroke="#f0a35e" stroke-width="1.6"/>
+  <rect x="92" y="98" width="236" height="11" rx="5" fill="#f3ead9" opacity="0.9"/>
+  <rect x="92" y="116" width="246" height="8" rx="4" fill="#8a7b66"/>
+
+  <!-- 局面 tabs（①） -->
+  <g font-size="11" text-anchor="middle">
+    <rect x="360" y="98" width="84" height="28" rx="14" fill="#92400e" stroke="#f0a35e" stroke-width="1.5"/>
+    <text x="402" y="116" fill="#fff7ed" font-weight="700">标准局</text>
+    <rect x="452" y="98" width="84" height="28" rx="14" fill="#262019" stroke="#4a3f33"/>
+    <text x="494" y="116" fill="#b9a98f">争料局</text>
+    <rect x="544" y="98" width="84" height="28" rx="14" fill="#262019" stroke="#4a3f33"/>
+    <text x="586" y="116" fill="#b9a98f">共热源</text>
+    <rect x="636" y="98" width="84" height="28" rx="14" fill="#262019" stroke="#4a3f33"/>
+    <text x="678" y="116" fill="#b9a98f">关停对账</text>
+    <rect x="728" y="98" width="84" height="28" rx="14" fill="#262019" stroke="#4a3f33"/>
+    <text x="770" y="116" fill="#b9a98f">冷坯边界</text>
+  </g>
+
+  <!-- 顶栏工具（②）：第一行 倍速 + 运行 -->
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="828" y="98" width="118" height="28" rx="7" fill="#262019" stroke="#4a3f33"/>
+    <text x="887" y="116" fill="#b9a98f">倍速 1×–240×（120×）</text>
+    <rect x="954" y="98" width="72" height="28" rx="7" fill="#2e271f" stroke="#4a3f33"/>
+    <text x="990" y="116" fill="#f3ead9">▶ 运行时钟</text>
+  </g>
+  <!-- 第二行 标注图 / 导出 / 重置 -->
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="828" y="130" width="104" height="18" rx="6" fill="#2e271f" stroke="#4a3f33"/>
+    <text x="880" y="143" fill="#f3ead9">🗺 操作标注图</text>
+    <rect x="940" y="130" width="100" height="18" rx="6" fill="#2e271f" stroke="#4a3f33"/>
+    <text x="990" y="143" fill="#f3ead9">⬇ 导出曲线 JSON</text>
+    <rect x="1048" y="130" width="112" height="18" rx="6" fill="#c2410c" stroke="#fdba74"/>
+    <text x="1104" y="143" fill="#fff7ed" font-weight="700">↻ 重试两层装坯</text>
+  </g>
+
+  <!-- 主三列区背景 -->
+  <rect x="30" y="150" width="1140" height="430" fill="#1c1712"/>
+
+  <!-- ===== 左列 ===== -->
+  <!-- 卡片③ 燃料仓 -->
+  <rect x="46" y="164" width="252" height="218" rx="12" fill="#262019" stroke="#4a3f33"/>
+  <rect x="60" y="178" width="5" height="16" rx="2" fill="#f0a35e"/>
+  <text x="72" y="191" font-size="13.5" font-weight="700" fill="#ffd9a8">燃料仓与母热源</text>
+  <text x="62" y="226" font-size="30" font-weight="800" fill="#facc15">3</text>
+  <text x="96" y="224" font-size="11" fill="#b9a98f">份可用燃料</text>
+  <text x="62" y="242" font-size="10.5" fill="#8a7b66">每份 240 MJ 化学能</text>
+  <rect x="62" y="252" width="220" height="26" rx="7" fill="#92400e" stroke="#f0a35e"/>
+  <text x="172" y="269" font-size="11.5" font-weight="700" fill="#fff7ed" text-anchor="middle">⚔ 两窑争抢最后一份</text>
+  <rect x="62" y="284" width="220" height="24" rx="7" fill="#2e271f" stroke="#4a3f33"/>
+  <text x="172" y="300" font-size="11.5" fill="#f3ead9" text-anchor="middle">＋ 燃料入库 2 份</text>
+  <rect x="62" y="316" width="106" height="26" rx="7" fill="#075985" stroke="#38bdf8"/>
+  <text x="115" y="333" font-size="11" font-weight="700" fill="#e0f2fe" text-anchor="middle">即刻分流</text>
+  <rect x="176" y="316" width="106" height="26" rx="7" fill="#1b1712" stroke="#4a3f33"/>
+  <text x="229" y="333" font-size="11" fill="#b9a98f" text-anchor="middle">蓄热错峰</text>
+  <text x="62" y="360" font-size="10.5" fill="#b9a98f">分流阀 A 份额 <tspan fill="#7dd3fc" font-weight="700">50%</tspan></text>
+  <rect x="62" y="366" width="220" height="6" rx="3" fill="#1b1712" stroke="#4a3f33"/>
+  <circle cx="172" cy="369" r="8" fill="#fff7ed" stroke="#c2410c" stroke-width="3"/>
+
+  <!-- 卡片④ 对账 -->
+  <rect x="46" y="392" width="252" height="108" rx="12" fill="#262019" stroke="#4a3f33"/>
+  <rect x="60" y="406" width="5" height="16" rx="2" fill="#f0a35e"/>
+  <text x="72" y="419" font-size="13" font-weight="700" fill="#ffd9a8">热量对账（守恒闭合）</text>
+  <g font-size="10.5" fill="#b9a98f">
+    <text x="62" y="442">母源燃烧 → 有效热 + 损失</text>
+    <text x="282" y="442" text-anchor="end" fill="#4ade80" font-weight="700">残差 0</text>
+    <text x="62" y="462">Σ各炉 qRoute + 蓄热ΔU + 罐损</text>
+    <text x="282" y="462" text-anchor="end" fill="#4ade80" font-weight="700">闭合</text>
+    <text x="62" y="482">窑 A / 窑 B 单炉平衡 + 库存身份账</text>
+  </g>
+
+  <!-- 卡片 台账 -->
+  <rect x="46" y="510" width="252" height="62" rx="12" fill="#262019" stroke="#4a3f33"/>
+  <rect x="60" y="524" width="5" height="16" rx="2" fill="#f0a35e"/>
+  <text x="72" y="537" font-size="13" font-weight="700" fill="#ffd9a8">库存领料台账</text>
+  <rect x="62" y="546" width="220" height="18" rx="5" fill="#1b1712" stroke="#3a3127"/>
+  <text x="70" y="559" font-size="9.5" fill="#d4b84a">00:00 窑A 批次 POT-A-001 领料 -1 份</text>
+
+  <!-- ===== 中列 场景 ===== -->
+  <rect x="312" y="164" width="520" height="44" rx="10" fill="rgba(180,83,9,0.22)" stroke="#7c4a1e"/>
+  <text x="328" y="183" font-size="11.5" fill="#fde7c8" font-weight="700">局面操作指引横幅（每局 3–4 步脚本）</text>
+  <text x="328" y="200" font-size="10.5" fill="#e8c9a0">预留 → 点火 → 看曲线 → 质检 → 欠烧同批次复热</text>
+
+  <rect x="312" y="216" width="520" height="356" rx="12" fill="#262019" stroke="#4a3f33"/>
+  <rect x="328" y="228" width="5" height="16" rx="2" fill="#f0a35e"/>
+  <text x="342" y="241" font-size="13.5" font-weight="700" fill="#ffd9a8">工坊沙盘场景（可直接拖拽 / 点击）</text>
+  <text x="816" y="241" font-size="10" fill="#8a7b66" text-anchor="end">拖风门手柄 · 点炉门 · 点窑选中</text>
+  <rect x="324" y="250" width="496" height="310" rx="10" fill="#1c1712"/>
+
+  <!-- 迷你燃料仓 -->
+  <polygon points="344,288 414,288 404,264 354,264" fill="#57493a" stroke="#8a765e" stroke-width="1.5"/>
+  <rect x="348" y="288" width="62" height="92" rx="8" fill="#332b22" stroke="#8a765e" stroke-width="1.5"/>
+  <rect x="356" y="298" width="46" height="72" rx="6" fill="#211b14"/>
+  <g fill="#5a4632" stroke="#8a6a44">
+    <rect x="360" y="346" width="12" height="8" rx="2"/><rect x="376" y="346" width="12" height="8" rx="2"/>
+    <rect x="360" y="334" width="12" height="8" rx="2"/><rect x="376" y="334" width="12" height="8" rx="2"/>
+    <rect x="368" y="322" width="12" height="8" rx="2"/>
+  </g>
+  <text x="379" y="400" font-size="10" fill="#b9a98f" text-anchor="middle">燃料仓</text>
+
+  <!-- 母热源 -->
+  <rect x="438" y="320" width="86" height="60" rx="10" fill="#3b352e" stroke="#7a6a58" stroke-width="1.5"/>
+  <text x="481" y="340" font-size="11" font-weight="700" fill="#f5efe6" text-anchor="middle">母热源</text>
+  <path d="M481 370 C470 360 473 350 481 342 C489 350 492 360 481 370 Z" fill="#ff6b2c"/>
+
+  <!-- 管道 -->
+  <path d="M410 334 C424 334 428 342 438 346" fill="none" stroke="#6b5d4f" stroke-width="6"/>
+  <line x1="524" y1="350" x2="600" y2="350" stroke="#6b5d4f" stroke-width="7" stroke-linecap="round"/>
+  <line x1="524" y1="350" x2="600" y2="350" stroke="#ff8a3d" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <circle cx="560" cy="350" r="8" fill="#2e271f" stroke="#f0a35e" stroke-width="1.5"/>
+  <text x="560" y="334" font-size="9" fill="#b9a98f" text-anchor="middle">分流阀</text>
+  <!-- 蓄热罐 -->
+  <rect x="540" y="406" width="62" height="72" rx="9" fill="#475569" stroke="#7dd3fc" stroke-width="1.5" stroke-opacity="0.7"/>
+  <rect x="546" y="432" width="50" height="40" rx="6" fill="#ff7a18" opacity="0.5"/>
+  <text x="571" y="422" font-size="9.5" fill="#bae6fd" text-anchor="middle">蓄热罐</text>
+  <path d="M524 362 H532 V442 H540" fill="none" stroke="#6b5d4f" stroke-width="5"/>
+  <path d="M602 442 H612 V350 H600" fill="none" stroke="#6b5d4f" stroke-width="5"/>
+
+  <!-- 母线与窑 A/B -->
+  <line x1="612" y1="298" x2="612" y2="472" stroke="#6b5d4f" stroke-width="8" stroke-linecap="round"/>
+  <line x1="612" y1="298" x2="648" y2="298" stroke="#6b5d4f" stroke-width="7"/>
+  <line x1="612" y1="472" x2="648" y2="472" stroke="#6b5d4f" stroke-width="7"/>
+
+  <!-- 窑 A -->
+  <rect x="648" y="254" width="168" height="92" rx="9" fill="#4b4036" stroke="#9a8770" stroke-width="2"/>
+  <rect x="660" y="266" width="144" height="68" rx="6" fill="#241f19"/>
+  <rect x="660" y="266" width="144" height="68" rx="6" fill="#ff6b2c" opacity="0.28"/>
+  <rect x="666" y="290" width="132" height="5" rx="2" fill="#7a6a58"/>
+  <rect x="666" y="314" width="132" height="5" rx="2" fill="#7a6a58"/>
+  <g fill="#d98a3c" stroke="#2e271f" stroke-width="0.8">
+    <path d="M676 290 l-5 -9 h10 z"/><path d="M696 290 l-5 -9 h10 z"/><path d="M716 290 l-5 -9 h10 z"/><path d="M736 290 l-5 -9 h10 z"/><path d="M756 290 l-5 -9 h10 z"/><path d="M776 290 l-5 -9 h10 z"/>
+    <path d="M676 314 l-5 -9 h10 z"/><path d="M696 314 l-5 -9 h10 z"/><path d="M716 314 l-5 -9 h10 z"/><path d="M736 314 l-5 -9 h10 z"/><path d="M756 314 l-5 -9 h10 z"/><path d="M776 314 l-5 -9 h10 z"/>
+  </g>
+  <text x="732" y="248" font-size="11.5" font-weight="800" fill="#f3ead9" text-anchor="middle">一号两层窑 A</text>
+  <rect x="640" y="302" width="12" height="30" rx="2" fill="#8a765e" stroke="#2e271f" stroke-width="1.5"/>
+  <rect x="792" y="228" width="16" height="28" fill="#574d43" stroke="#3a3127"/>
+  <line x1="824" y1="230" x2="824" y2="254" stroke="#6b5d4f" stroke-width="3"/>
+  <circle cx="824" cy="248" r="6" fill="#f0a35e" stroke="#fff7ed" stroke-width="1.5"/>
+  <rect x="786" y="242" width="26" height="5" rx="2" fill="#d9a441"/>
+
+  <!-- 窑 B -->
+  <rect x="648" y="428" width="168" height="92" rx="9" fill="#4b4036" stroke="#9a8770" stroke-width="2"/>
+  <rect x="660" y="440" width="144" height="68" rx="6" fill="#241f19"/>
+  <rect x="660" y="440" width="144" height="68" rx="6" fill="#38bdf8" opacity="0.10"/>
+  <rect x="666" y="464" width="132" height="5" rx="2" fill="#7a6a58"/>
+  <rect x="666" y="488" width="132" height="5" rx="2" fill="#7a6a58"/>
+  <g fill="#b0a28a" stroke="#2e271f" stroke-width="0.8">
+    <path d="M676 464 l-5 -9 h10 z"/><path d="M696 464 l-5 -9 h10 z"/><path d="M716 464 l-5 -9 h10 z"/><path d="M736 464 l-5 -9 h10 z"/><path d="M756 464 l-5 -9 h10 z"/><path d="M776 464 l-5 -9 h10 z"/>
+    <path d="M676 488 l-5 -9 h10 z"/><path d="M696 488 l-5 -9 h10 z"/><path d="M716 488 l-5 -9 h10 z"/><path d="M736 488 l-5 -9 h10 z"/><path d="M756 488 l-5 -9 h10 z"/><path d="M776 488 l-5 -9 h10 z"/>
+  </g>
+  <text x="732" y="422" font-size="11.5" font-weight="800" fill="#f3ead9" text-anchor="middle">二号窑 B</text>
+  <rect x="640" y="476" width="12" height="30" rx="2" fill="#8a765e" stroke="#2e271f" stroke-width="1.5"/>
+  <rect x="792" y="402" width="16" height="28" fill="#574d43" stroke="#3a3127"/>
+  <line x1="824" y1="404" x2="824" y2="428" stroke="#6b5d4f" stroke-width="3"/>
+  <circle cx="824" cy="422" r="6" fill="#f0a35e" stroke="#fff7ed" stroke-width="1.5"/>
+  <rect x="786" y="416" width="26" height="5" rx="2" fill="#d9a441"/>
+
+  <!-- 质检台迷你 -->
+  <rect x="344" y="502" width="120" height="9" rx="4" fill="#7a6a58"/>
+  <circle cx="380" cy="488" r="14" fill="rgba(216,179,106,0.15)" stroke="#d8b36a" stroke-width="3"/>
+  <line x1="390" y1="498" x2="402" y2="510" stroke="#d8b36a" stroke-width="4" stroke-linecap="round"/>
+  <text x="404" y="530" font-size="10" fill="#d8c9b0" text-anchor="middle">质检台（点击质检选中窑）</text>
+
+  <!-- ===== 右列 窑卡 A ===== -->
+  <rect x="848" y="164" width="306" height="206" rx="12" fill="#262019" stroke="#f0a35e" stroke-width="2"/>
+  <circle cx="868" cy="186" r="6" fill="#fb923c"/>
+  <text x="882" y="191" font-size="13.5" font-weight="700" fill="#f3ead9">一号两层窑 A 卡片</text>
+  <rect x="1078" y="176" width="60" height="20" rx="10" fill="#7c2d12" stroke="#c2410c"/>
+  <text x="1108" y="190" font-size="10.5" font-weight="700" fill="#fed7aa" text-anchor="middle">烧制中</text>
+  <rect x="862" y="204" width="278" height="20" rx="6" fill="#1b1712"/>
+  <text x="870" y="218" font-size="10.5" fill="#7dd3fc">批次 POT-A-001 · 领料 1 份 · 复热 0 次</text>
+  <text x="862" y="244" font-size="10.5" fill="#b9a98f">风门 <tspan fill="#f0a35e" font-weight="700">55%</tspan></text>
+  <rect x="862" y="250" width="278" height="6" rx="3" fill="#1b1712" stroke="#4a3f33"/>
+  <circle cx="1015" cy="253" r="7" fill="#fff7ed" stroke="#c2410c" stroke-width="2.5"/>
+  <text x="862" y="276" font-size="10.5" fill="#b9a98f">火力 <tspan fill="#f0a35e" font-weight="700">80%</tspan></text>
+  <rect x="862" y="282" width="278" height="6" rx="3" fill="#1b1712" stroke="#4a3f33"/>
+  <circle cx="1084" cy="285" r="7" fill="#fff7ed" stroke="#c2410c" stroke-width="2.5"/>
+  <g font-size="10" text-anchor="middle">
+    <rect x="862" y="296" width="134" height="22" rx="7" fill="#92400e" stroke="#f0a35e"/>
+    <text x="929" y="311" fill="#fff7ed" font-weight="700">预留本批热量</text>
+    <rect x="1006" y="296" width="134" height="22" rx="7" fill="#991b1b" stroke="#fca5a5"/>
+    <text x="1073" y="311" fill="#fff" font-weight="700">🔥 点火</text>
+    <rect x="862" y="324" width="86" height="20" rx="7" fill="#2e271f" stroke="#4a3f33"/>
+    <text x="905" y="338" fill="#f3ead9">炉门</text>
+    <rect x="956" y="324" width="86" height="20" rx="7" fill="#2e271f" stroke="#4a3f33"/>
+    <text x="999" y="338" fill="#f3ead9">湿坯×2</text>
+    <rect x="1050" y="324" width="90" height="20" rx="7" fill="#2e271f" stroke="#4a3f33"/>
+    <text x="1095" y="338" fill="#f3ead9">冷坯×2</text>
+  </g>
+  <rect x="862" y="350" width="278" height="16" rx="7" fill="#166534" stroke="#86efac"/>
+  <text x="1001" y="362" font-size="10" font-weight="700" fill="#f0fdf4" text-anchor="middle">✔ 质检判定（欠烧时出现红色「复热接回原批次」）</text>
+
+  <!-- 右列 窑卡 B -->
+  <rect x="848" y="380" width="306" height="192" rx="12" fill="#262019" stroke="#4a3f33"/>
+  <circle cx="868" cy="402" r="6" fill="#38bdf8"/>
+  <text x="882" y="407" font-size="13.5" font-weight="700" fill="#f3ead9">二号窑 B 卡片</text>
+  <rect x="1078" y="392" width="60" height="20" rx="10" fill="#334155" stroke="#475569"/>
+  <text x="1108" y="406" font-size="10.5" font-weight="700" fill="#cbd5e1" text-anchor="middle">待料/关停</text>
+  <rect x="862" y="420" width="278" height="20" rx="6" fill="#1b1712"/>
+  <text x="870" y="434" font-size="10.5" fill="#7dd3fc">争料局中 B 可能抢不到最后一份燃料</text>
+  <g>
+    <rect x="862" y="450" width="86" height="40" rx="7" fill="#1b1712" stroke="#3a3127"/>
+    <text x="905" y="468" font-size="13" font-weight="800" fill="#ffd9a8" text-anchor="middle">834°C</text>
+    <text x="905" y="482" font-size="9" fill="#8a7b66" text-anchor="middle">炉温</text>
+    <rect x="958" y="450" width="86" height="40" rx="7" fill="#1b1712" stroke="#3a3127"/>
+    <text x="1001" y="468" font-size="13" font-weight="800" fill="#ffd9a8" text-anchor="middle">1765</text>
+    <text x="1001" y="482" font-size="9" fill="#8a7b66" text-anchor="middle">温积 I</text>
+    <rect x="1054" y="450" width="86" height="40" rx="7" fill="#1b1712" stroke="#3a3127"/>
+    <text x="1097" y="468" font-size="13" font-weight="800" fill="#ffd9a8" text-anchor="middle">1180</text>
+    <text x="1097" y="482" font-size="9" fill="#8a7b66" text-anchor="middle">峰值</text>
+  </g>
+  <rect x="862" y="500" width="134" height="24" rx="7" fill="rgba(120,53,15,0.5)" stroke="#9a3412"/>
+  <text x="929" y="516" font-size="10.5" fill="#f3ead9" text-anchor="middle">关停窑炉（A/B 各自独立）</text>
+  <rect x="1006" y="500" width="134" height="24" rx="7" fill="#2e271f" stroke="#4a3f33"/>
+  <text x="1073" y="516" font-size="10.5" fill="#f3ead9" text-anchor="middle">暂停 / 继续</text>
+  <text x="862" y="548" font-size="10" fill="#8a7b66">卡内滑块与场景风门手柄双向同源；操作即写入引擎并进入曲线。</text>
+
+  <!-- ============ 底部曲线区（红框重点 ⑤） ============ -->
+  <rect x="640" y="586" width="514" height="36" rx="9" fill="#e11d48"/>
+  <text x="897" y="610" font-size="15" font-weight="800" fill="#ffffff" text-anchor="middle">★ 炉温积分曲线就在这里：页面底部 ⑤ 区（红框内）</text>
+  <path d="M897 622 L897 646" stroke="#e11d48" stroke-width="4" marker-end="url(#arrowRed)"/>
+
+  <!-- 红框 -->
+  <rect x="40" y="636" width="1120" height="196" rx="14" fill="none" stroke="#e11d48" stroke-width="6"/>
+  <rect x="40" y="636" width="1120" height="196" rx="14" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="10 8" opacity="0.5"/>
+
+  <!-- 曲线卡片底 -->
+  <rect x="52" y="648" width="1096" height="172" rx="10" fill="#262019" stroke="#4a3f33"/>
+  <text x="68" y="670" font-size="13" font-weight="700" fill="#ffd9a8">炉温积分曲线  I(t)=∫max(0,T−1050℃)dt（Canvas 实时绘制）</text>
+  <text x="1130" y="670" font-size="11" fill="#facc15" text-anchor="end" font-weight="700">t = 90:00</text>
+
+  <!-- 绘图区示意曲线 -->
+  <g>
+    <rect x="100" y="682" width="980" height="20" fill="rgba(74,222,128,0.10)"/>
+    <rect x="100" y="702" width="980" height="26" fill="rgba(250,204,21,0.08)"/>
+    <rect x="100" y="728" width="980" height="40" fill="rgba(249,115,22,0.10)"/>
+    <rect x="100" y="768" width="980" height="40" fill="rgba(220,38,38,0.12)"/>
+    <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+      <line x1="100" y1="682" x2="1080" y2="682"/>
+      <line x1="100" y1="722" x2="1080" y2="722"/>
+      <line x1="100" y1="762" x2="1080" y2="762"/>
+      <line x1="100" y1="808" x2="1080" y2="808"/>
+    </g>
+    <line x1="100" y1="700" x2="1080" y2="700" stroke="rgba(248,113,113,0.8)" stroke-width="1.4" stroke-dasharray="6 5"/>
+    <text x="106" y="696" font-size="9.5" fill="#fca5a5">峰值放行线 1160°C</text>
+    <line x1="100" y1="742" x2="1080" y2="742" stroke="rgba(250,204,21,0.85)" stroke-width="1.4" stroke-dasharray="6 5"/>
+    <text x="900" y="738" font-size="9.5" fill="#fde68a">温积目标 I=1500</text>
+    <line x1="360" y1="682" x2="360" y2="808" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3 4"/>
+    <text x="366" y="692" font-size="9.5" fill="#7dd3fc">冷坯×2 加入（温降可核对）</text>
+    <path d="M100 800 C180 798 240 790 300 770 C330 760 345 752 360 758 C380 766 400 748 460 720 C540 690 620 688 700 686 C820 682 950 680 1080 681"
+          fill="none" stroke="#fb923c" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M100 800 C260 800 420 798 560 792 C700 786 860 770 1080 748"
+          fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M100 808 L360 808 C480 806 560 800 640 788 C760 768 900 730 1080 700"
+          fill="none" stroke="#facc15" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="1080" cy="681" r="4" fill="#fb923c"/>
+    <circle cx="1080" cy="748" r="4" fill="#38bdf8"/>
+    <circle cx="1080" cy="700" r="4" fill="#facc15"/>
+    <text x="86" y="686" font-size="9.5" fill="#8a7b66" text-anchor="end">1300</text>
+    <text x="86" y="746" font-size="9.5" fill="#8a7b66" text-anchor="end">650</text>
+    <text x="86" y="810" font-size="9.5" fill="#8a7b66" text-anchor="end">0</text>
+    <text x="1090" y="704" font-size="9.5" fill="#d4b84a">1500</text>
+    <text x="1090" y="810" font-size="9.5" fill="#d4b84a">0</text>
+    <text x="100" y="818" font-size="9" fill="#8a7b66">00:00</text>
+    <text x="340" y="818" font-size="9" fill="#8a7b66">15:00</text>
+    <text x="620" y="818" font-size="9" fill="#8a7b66">45:00</text>
+    <text x="1040" y="818" font-size="9" fill="#8a7b66">90:00</text>
+  </g>
+  <g font-size="10.5">
+    <rect x="640" y="656" width="14" height="3" fill="#fb923c"/>
+    <text x="658" y="661" fill="#e7dcc6">T_A 一号窑</text>
+    <rect x="742" y="656" width="14" height="3" fill="#38bdf8"/>
+    <text x="760" y="661" fill="#e7dcc6">T_B 二号窑</text>
+    <rect x="844" y="656" width="14" height="3" fill="#facc15"/>
+    <text x="862" y="661" fill="#e7dcc6">I_A 温积（右轴）</text>
+    <rect x="970" y="656" width="14" height="3" fill="#a78bfa"/>
+    <text x="988" y="661" fill="#e7dcc6">I_B</text>
+    <rect x="1030" y="652" width="12" height="12" rx="3" fill="#1b1712" stroke="#4a3f33"/>
+    <text x="1048" y="662" fill="#b9a98f">☑ T / I 可勾选</text>
+  </g>
+
+  <!-- ============ 底部四面板 2×2 ============ -->
+  <rect x="46" y="846" width="548" height="90" rx="12" fill="#262019" stroke="#4a3f33"/>
+  <rect x="60" y="860" width="5" height="15" rx="2" fill="#f0a35e"/>
+  <text x="72" y="873" font-size="12.5" font-weight="700" fill="#ffd9a8">批次 · 质检 · 首批交货</text>
+  <rect x="62" y="884" width="516" height="20" rx="6" fill="#1b1712"/>
+  <text x="72" y="898" font-size="10.5" fill="#7dd3fc">POT-A-001 复热 1 次（同批次号）→ 质检合格 → 交货 12 件</text>
+  <rect x="62" y="910" width="516" height="18" rx="6" fill="rgba(74,222,128,0.12)" stroke="#15803d"/>
+  <text x="72" y="923" font-size="10.5" fill="#bbf7d0">✓ 首批真正可交货制品与「库存领料」台账一一对应</text>
+
+  <rect x="606" y="846" width="548" height="90" rx="12" fill="#262019" stroke="#4a3f33"/>
+  <rect x="620" y="860" width="5" height="15" rx="2" fill="#f0a35e"/>
+  <text x="632" y="873" font-size="12.5" font-weight="700" fill="#ffd9a8">热账核对 · 冷坯混合温降</text>
+  <text x="622" y="896" font-size="10.5" fill="#c4b5fd">Tmix=(Cb·Tb+Cadd·25)/(Cb+Cadd)；边界局实测 ΔT≈39.8°C</text>
+  <text x="622" y="916" font-size="10.5" fill="#4ade80" font-weight="700">Q热 = Cb·ΔT ≈ Q冷 = Cadd·(Tmix−25)，残差 ≈ 1e-12 kJ</text>
+
+  <rect x="46" y="946" width="548" height="80" rx="12" fill="#262019" stroke="#4a3f33"/>
+  <rect x="60" y="960" width="5" height="15" rx="2" fill="#f0a35e"/>
+  <text x="72" y="973" font-size="12.5" font-weight="700" fill="#ffd9a8">逐批对比（分流 vs 错峰）</text>
+  <g font-size="10" fill="#b9a98f">
+    <text x="62" y="994">记录 | 模式 | A 峰/I/判定/交货 | B 峰/I/判定/交货 | 各炉热 kJ</text>
+    <text x="62" y="1014">📸 记录当前对比 → 成熟度与能源收支同表比较</text>
+  </g>
+
+  <rect x="606" y="946" width="548" height="80" rx="12" fill="#262019" stroke="#4a3f33"/>
+  <rect x="620" y="960" width="5" height="15" rx="2" fill="#f0a35e"/>
+  <text x="632" y="973" font-size="12.5" font-weight="700" fill="#ffd9a8">关键动作与结算依据（事件时间线）</text>
+  <g font-size="10" fill="#b9a98f">
+    <text x="622" y="994">预留 / 争抢 / 点火 / 风门 / 炉门 / 湿坯 / 冷坯混合</text>
+    <text x="622" y="1014">质检欠烧 / 复热同批次 / 放行交货 / 关停 / 对账残差</text>
+  </g>
+
+  <!-- ============ 编号徽章 ============ -->
+  <g font-size="15" font-weight="800" text-anchor="middle">
+    <circle cx="352" cy="112" r="15" fill="#facc15" stroke="#17130f" stroke-width="2.5"/><text x="352" y="118" fill="#17130f">1</text>
+    <circle cx="812" cy="112" r="15" fill="#facc15" stroke="#17130f" stroke-width="2.5"/><text x="812" y="118" fill="#17130f">2</text>
+    <circle cx="282" cy="176" r="15" fill="#facc15" stroke="#17130f" stroke-width="2.5"/><text x="282" y="182" fill="#17130f">3</text>
+    <circle cx="282" cy="410" r="15" fill="#facc15" stroke="#17130f" stroke-width="2.5"/><text x="282" y="416" fill="#17130f">4</text>
+    <circle cx="328" cy="240" r="15" fill="#facc15" stroke="#17130f" stroke-width="2.5"/><text x="328" y="246" fill="#17130f">7</text>
+    <circle cx="862" cy="166" r="15" fill="#facc15" stroke="#17130f" stroke-width="2.5"/><text x="862" y="172" fill="#17130f">6</text>
+    <circle cx="576" cy="866" r="15" fill="#facc15" stroke="#17130f" stroke-width="2.5"/><text x="576" y="872" fill="#17130f">8</text>
+    <circle cx="1136" cy="962" r="15" fill="#facc15" stroke="#17130f" stroke-width="2.5"/><text x="1136" y="968" fill="#17130f">9</text>
+  </g>
+  <circle cx="620" cy="604" r="17" fill="#e11d48" stroke="#ffffff" stroke-width="3"/>
+  <text x="620" y="611" font-size="17" font-weight="800" fill="#ffffff" text-anchor="middle">5</text>
+
+  <!-- ============ 底部图例说明 ============ -->
+  <rect x="30" y="1058" width="1140" height="166" rx="14" fill="#ffffff" stroke="#d8c9b0" stroke-width="1.5"/>
+  <text x="52" y="1086" font-size="16" font-weight="800" fill="#2b2118">编号操作说明（与沙盘页面一一对应）</text>
+  <g font-size="12.5" fill="#3f342a">
+    <g>
+      <circle cx="60" cy="1112" r="12" fill="#facc15"/><text x="60" y="1117" font-size="12" font-weight="800" fill="#17130f" text-anchor="middle">1</text>
+      <text x="80" y="1117"><tspan font-weight="700">局面切换：</tspan>标准局 / 争最后一份 / 共热源分流·蓄热 / 关停对账 / 冷坯边界。</text>
+    </g>
+    <g>
+      <circle cx="60" cy="1140" r="12" fill="#facc15"/><text x="60" y="1145" font-size="12" font-weight="800" fill="#17130f" text-anchor="middle">2</text>
+      <text x="80" y="1145"><tspan font-weight="700">时钟工具：</tspan>1×–240× 倍速、运行/暂停、本标注图、导出本局 JSON 轨迹、↻ 重置重试。</text>
+    </g>
+    <g>
+      <circle cx="60" cy="1168" r="12" fill="#facc15"/><text x="60" y="1173" font-size="12" font-weight="800" fill="#17130f" text-anchor="middle">3</text>
+      <text x="80" y="1173"><tspan font-weight="700">燃料与路由：</tspan>仓存份数、争抢最后一份、补给、即刻分流/蓄热错峰、A 份额滑块；点燃料仓=为选中窑预留。</text>
+    </g>
+    <g>
+      <circle cx="60" cy="1196" r="12" fill="#facc15"/><text x="60" y="1201" font-size="12" font-weight="800" fill="#17130f" text-anchor="middle">4</text>
+      <text x="80" y="1201"><tspan font-weight="700">热量对账：</tspan>燃料化学能 = 转换损失 + 母源有效热；母源输出 = Σ各炉路由 + 蓄热ΔU + 罐损；单炉 ΔU/加入焓/五项损失闭合。</text>
+    </g>
+
+    <g>
+      <circle cx="620" cy="1112" r="12" fill="#e11d48"/><text x="620" y="1117" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">5</text>
+      <text x="640" y="1117"><tspan font-weight="700" fill="#e11d48">炉温积分曲线（红框）：</tspan>页面底部大图表；左轴 T(°C)、右轴 I(°C·min)，</text>
+      <text x="640" y="1135">含 1160°C 峰值线、I=1500 目标线、冷坯事件线；勾选切换 T/I，曲线由本局输入逐秒推进。</text>
+    </g>
+    <g>
+      <circle cx="620" cy="1158" r="12" fill="#facc15"/><text x="620" y="1163" font-size="12" font-weight="800" fill="#17130f" text-anchor="middle">6</text>
+      <text x="640" y="1163"><tspan font-weight="700">窑卡：</tspan>预留批次（扣库存）→ 点火 → 风门/火力 → 炉门/湿坯/冷坯 → 质检；欠烧红色按钮复热，</text>
+      <text x="640" y="1181">批次号不变、复热计数 +1；可关停/暂停，保留重试入口。</text>
+    </g>
+    <g>
+      <circle cx="620" cy="1200" r="12" fill="#facc15"/><text x="620" y="1205" font-size="11" font-weight="800" fill="#17130f" text-anchor="middle">7/8/9</text>
+      <text x="668" y="1205"><tspan font-weight="700">场景交互、批次交货/冷坯热账、对比表与事件日志</tspan>均与同一局状态联动。</text>
+    </g>
+  </g>
+</svg>

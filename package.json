@@ -1,0 +1,16 @@
+{
+  "name": "two-layer-kiln-sandbox",
+  "version": "1.0.0",
+  "description": "两层装坯陶窑 · 工坊沙盘交互示例（燃料预留、质检放行、双窑争料、分流/蓄热、热账对账、冷坯混合校验、炉温积分曲线）",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "serve:py": "python3 -m http.server 8080",
+    "test": "node test/engine.check.mjs",
+    "verify:curve": "python3 reference/verify_curve.py"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

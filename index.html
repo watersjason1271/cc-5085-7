@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>工坊沙盘 · 两层装坯陶窑</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M10 40V20c0-8 6-14 14-14s14 6 14 14v20z" fill="#3a2f28" stroke="#f0a35e" stroke-width="2"/>
+        <rect x="14" y="24" width="20" height="4" rx="1" fill="#8a6a4f"/>
+        <rect x="14" y="32" width="20" height="4" rx="1" fill="#8a6a4f"/>
+        <circle cx="24" cy="16" r="4" fill="#ffb347"/>
+        <path d="M24 12c1.5 2 1.5 3.5 0 5-1.5-1.5-1.5-3 0-5z" fill="#ff6b2c"/>
+      </svg>
+      <div class="brand-text">
+        <h1>工坊沙盘 · 两层装坯陶窑</h1>
+        <p>燃料预留 → 烧成温积 → 质检放行 → 欠烧复热接回原批次 · 双窑争料 / 分流蓄热 / 热账对账 / 冷坯混合</p>
+      </div>
+    </div>
+    <nav class="scenario-tabs" id="scenarioTabs" aria-label="局面选择"></nav>
+    <div class="top-actions">
+      <div class="speed-group" id="speedGroup" role="group" aria-label="仿真速度">
+        <button type="button" data-speed="1">1×</button>
+        <button type="button" data-speed="10">10×</button>
+        <button type="button" data-speed="60">60×</button>
+        <button type="button" data-speed="120" class="active">120×</button>
+        <button type="button" data-speed="240">240×</button>
+      </div>
+      <button type="button" class="btn btn-ghost" id="playBtn">▶ 运行时钟</button>
+      <button type="button" class="btn btn-ghost" id="mapBtn">🗺 操作标注图</button>
+      <button type="button" class="btn btn-ghost" id="exportBtn">⬇ 导出本局曲线</button>
+      <button type="button" class="btn btn-primary" id="resetBtn">↻ 重试两层装坯</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="left-col">
+      <section class="card" id="fuelCard">
+        <h2>① 燃料仓与母热源</h2>
+        <div class="fuel-stat">
+          <div class="fuel-num"><span id="fuelCount">0</span><small>份可用燃料</small></div>
+          <div class="fuel-meta" id="fuelMeta">每份 240 MJ 化学能</div>
+        </div>
+        <div class="btn-stack">
+          <button type="button" class="btn btn-warm" id="contestBtn">⚔ 两窑同时争抢最后一份</button>
+          <button type="button" class="btn btn-ghost" id="supplyBtn">＋ 燃料入库 2 份</button>
+        </div>
+        <div class="mode-switch" role="group" aria-label="共用热源路由模式">
+          <button type="button" id="modeSplit" class="mode-btn active">即刻分流</button>
+          <button type="button" id="modeStorage" class="mode-btn">蓄热错峰</button>
+        </div>
+        <label class="share-row">
+          <span>分流阀 · A 窑份额 <b id="shareValue">50%</b></span>
+          <input type="range" id="shareRange" min="5" max="95" value="50" />
+        </label>
+        <div class="store-stat" id="storeStat">蓄热罐：旁路（分流模式）</div>
+      </section>
+
+      <section class="card">
+        <h2>② 热量对账（母源消耗 ↔ 各炉小计）</h2>
+        <div id="reconcileBody" class="reconcile-body"></div>
+      </section>
+
+      <section class="card">
+        <h2>③ 库存领料台账</h2>
+        <ul class="ledger-list" id="ledgerList"></ul>
+      </section>
+    </aside>
+
+    <section class="center-col">
+      <div class="guide-banner" id="guideBanner"></div>
+      <section class="card scene-card">
+        <div class="scene-head">
+          <h2>④ 工坊沙盘场景（可直接操作）</h2>
+          <div class="scene-legend">
+            <span><i class="dot dot-a"></i>窑 A</span>
+            <span><i class="dot dot-b"></i>窑 B</span>
+            <span><i class="dot dot-fire"></i>热流</span>
+            <span class="hint-text">拖动窑上风门手柄 · 点炉门开合 · 点窑体选中</span>
+          </div>
+        </div>
+        <svg id="scene" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="工坊沙盘：燃料仓、母热源、蓄热罐、两座两层装坯陶窑"></svg>
+      </section>
+    </section>
+
+    <aside class="right-col">
+      <div id="kilnCards" class="kiln-cards"></div>
+    </aside>
+  </main>
+
+  <section class="bottom-wrap">
+    <section class="card chart-card">
+      <div class="chart-head">
+        <h2>⑤ 炉温积分曲线 <span class="chart-sub">I(t)=∫max(0,T−1050℃)dt，由本局风门/火力/炉门/装料/冷坯动作逐秒推进</span></h2>
+        <div class="chart-tools">
+          <label class="chart-toggle"><input type="checkbox" id="showT" checked /> 炉温 T</label>
+          <label class="chart-toggle"><input type="checkbox" id="showI" checked /> 温积 I</label>
+          <span class="clock" id="clockLabel">t = 00:00</span>
+        </div>
+      </div>
+      <canvas id="curveChart" height="260"></canvas>
+      <div class="chart-foot">
+        <span class="zone-chip z-dry">干燥区 40–200℃</span>
+        <span class="zone-chip z-pre">预热区 200–600℃</span>
+        <span class="zone-chip z-heat">升温区 600–1050℃</span>
+        <span class="zone-chip z-fire">烧成区 ≥1050℃</span>
+        <span class="rule-chip">放行：峰值 ≥1160℃ 且 I ≥ 1500 ℃·min 且余水 ≤0.25kg</span>
+      </div>
+    </section>
+
+    <div class="side-grid">
+      <section class="card">
+        <h2>⑥ 批次 · 质检 · 首批交货</h2>
+        <div id="batchList" class="batch-list"></div>
+      </section>
+
+      <section class="card">
+        <h2>⑦ 热账核对 · 冷坯混合温降</h2>
+        <div id="mixCheckBody" class="mix-body"></div>
+      </section>
+
+      <section class="card">
+        <h2>⑧ 逐批对比（分流 vs 错峰）</h2>
+        <div class="compare-actions">
+          <button type="button" class="btn btn-warm btn-sm" id="snapshotBtn">📸 记录当前对比</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="clearCompareBtn">清空记录</button>
+        </div>
+        <div id="comparisonBody" class="compare-body"></div>
+      </section>
+
+      <section class="card">
+        <h2>⑨ 关键动作与结算依据</h2>
+        <ul class="event-list" id="eventList"></ul>
+      </section>
+    </div>
+  </section>
+
+  <footer class="page-footer">
+    零依赖原生 Web 沙盘 · 启动：<code>npm start</code> 后打开 <code>http://127.0.0.1:8080/</code> ·
+    曲线参照校验：<code>node test/engine.check.mjs</code> 与 <code>python3 reference/verify_curve.py</code> ·
+    操作标注图：<code>docs/operation-map.svg</code>
+  </footer>
+
+  <div class="modal" id="mapModal" hidden>
+    <div class="modal-box map-modal-box" role="dialog" aria-modal="true" aria-label="操作标注图">
+      <div class="modal-head">
+        <h2>工坊沙盘操作标注图（红框 = 炉温积分曲线位置）</h2>
+        <button type="button" class="modal-close" id="mapClose" aria-label="关闭">✕</button>
+      </div>
+      <img class="map-img" src="docs/operation-map.svg" alt="操作标注图：标注各操作区与炉温积分曲线位置" />
+      <p class="map-caption">也可直接打开文件 <code>docs/operation-map.svg</code> 查看矢量大图。</p>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
