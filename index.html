@@ -32,6 +32,7 @@
       </div>
       <button type="button" class="btn btn-ghost" id="playBtn">▶ 运行时钟</button>
       <button type="button" class="btn btn-ghost" id="mapBtn">🗺 操作标注图</button>
+      <button type="button" class="btn btn-ghost" id="allocEntryBtn">🔥 窑炉热量分配（睡眠唤醒）</button>
       <button type="button" class="btn btn-ghost" id="exportBtn">⬇ 导出本局曲线</button>
       <button type="button" class="btn btn-primary" id="resetBtn">↻ 重试两层装坯</button>
     </div>
@@ -137,6 +138,16 @@
         <ul class="event-list" id="eventList"></ul>
       </section>
     </div>
+  </section>
+
+  <section class="alloc-wrap" id="allocWrap" hidden>
+    <div class="alloc-banner">
+      <h2>窑炉热量分配 · 多炉睡眠唤醒调度</h2>
+      <p>空闲炉以“下一次跨温区”为唤醒点，订阅母管降压（压力侧）与订单最迟开火/仓库补料（到货侧）；
+        邻炉借热打破预测时撤销待处理事件并自适应步进。下方曲线与陶窑⑤区同口径，可同时核对。</p>
+      <button type="button" class="btn btn-ghost btn-sm" id="allocBackBtn">← 返回两层装坯陶窑</button>
+    </div>
+    <div id="allocRoot"></div>
   </section>
 
   <footer class="page-footer">

@@ -9,6 +9,7 @@ import {
 } from './engine.js';
 import { mountWorkshop } from './scene.js';
 import { createCurveChart } from './chart.js';
+import { mountAllocation } from './allocation-view.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -537,6 +538,22 @@ function frame(now) {
   }
   requestAnimationFrame(frame);
 }
+
+// ---------- 窑炉热量分配视图（与陶窑同页，顶栏入口切换） ----------
+const allocApi = mountAllocation($('#allocRoot'));
+const kilnLayout = $('.layout');
+const bottomWrap = $('.bottom-wrap');
+let allocVisible = false;
+function setAllocVisible(visible) {
+  allocVisible = visible;
+  $('#allocWrap').hidden = !visible;
+  kilnLayout.hidden = visible;
+  bottomWrap.hidden = visible;
+  $('#allocEntryBtn').classList.toggle('active', visible);
+  if (visible) allocApi.redraw();
+}
+$('#allocEntryBtn').addEventListener('click', () => setAllocVisible(true));
+$('#allocBackBtn').addEventListener('click', () => setAllocVisible(false));
 
 loadScenario('standard');
 requestAnimationFrame(frame);

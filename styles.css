@@ -401,3 +401,35 @@ input[type="range"]::-moz-range-thumb {
   .top-actions { margin-left: 0; width: 100%; }
   .brand-text p { display: none; }
 }
+
+/* ---------- 窑炉热量分配 · 睡眠唤醒视图 ---------- */
+#allocEntryBtn.active { border-color: var(--amber); color: var(--amber); background: rgba(240,163,94,0.12); }
+.alloc-wrap { padding: 18px 22px 40px; max-width: 1680px; margin: 0 auto; }
+.alloc-banner { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.alloc-banner h2 { margin: 0; font-size: 18px; color: var(--amber); }
+.alloc-banner p { margin: 0; flex: 1 1 320px; color: var(--ink-dim); font-size: 12.5px; line-height: 1.6; }
+.alloc-toolbar { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+.alloc-hint { color: var(--ink-faint); font-size: 12.5px; }
+.alloc-status { margin-left: auto; font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; color: var(--ink-dim); }
+.alloc-status.ok { color: var(--ok); }
+.alloc-status.bad { color: var(--bad); }
+.alloc-grid { display: grid; grid-template-columns: minmax(360px, 0.9fr) 1.6fr; gap: 16px; margin-bottom: 16px; }
+.alloc-grid-2 { grid-template-columns: 1fr 1fr; }
+.alloc-fleet { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; padding-right: 4px; }
+.fleet-row { display: grid; grid-template-columns: 44px 78px 1fr 1fr 1fr; grid-template-areas: "id state t1 t2 t3" "id wake wake wake wake"; gap: 4px 10px; background: var(--card-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+.fleet-id { grid-area: id; align-self: center; color: var(--amber); font-size: 14px; }
+.fleet-state { grid-area: state; align-self: center; font-weight: 600; }
+.fleet-state.ok { color: var(--ok); }
+.fleet-state.bad { color: var(--bad); }
+.fleet-state.dim { color: var(--ink-faint); }
+.fleet-time { color: var(--ink-dim); font-family: ui-monospace, Menlo, monospace; }
+.fleet-wakes { grid-area: wake; display: flex; flex-wrap: wrap; gap: 4px; }
+.wake-chip { font-size: 10.5px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); background: rgba(74,222,128,0.10); color: #bbf7d0; }
+.wake-chip.wake-pressure { background: rgba(248,113,113,0.12); color: #fecaca; }
+.wake-chip.wake-supply { background: rgba(56,189,248,0.12); color: #bae6fd; }
+.wake-chip.wake-deadline { background: rgba(250,204,21,0.12); color: #fef08a; }
+.wake-chip.wake-zone { background: rgba(167,139,250,0.12); color: #ddd6fe; }
+.dim-text { color: var(--ink-faint); }
+#allocChart { width: 100%; display: block; }
+.alloc-metrics { display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow-y: auto; }
+@media (max-width: 1180px) { .alloc-grid, .alloc-grid-2 { grid-template-columns: 1fr; } }

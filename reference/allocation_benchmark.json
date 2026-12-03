@@ -1,0 +1,273 @@
+{
+  "generatedAt": "2026-12-03T06:08:46.185Z",
+  "horizonSec": 7200,
+  "sampleIntervalSec": 5,
+  "baselineStepSec": 1,
+  "tolerance": {
+    "maxAbsT": 2,
+    "meanAbsT": 0.5,
+    "I_rel": 0.02,
+    "crossSec": 4
+  },
+  "twoLayerKilnBaseline": {
+    "engine": "src/engine.js 两层装坯陶窑（标准局，5400s，2 座窑逐秒更新）",
+    "timingMs": {
+      "median": 3.8204160000000016,
+      "min": 2.9337090000000003,
+      "max": 8.440209000000003,
+      "rounds": 7
+    },
+    "qcVerdict": "pass",
+    "peakT": 1263.7927601634974,
+    "I": 4635.088236275261,
+    "perSecondKilnUpdates": 10800
+  },
+  "heatAllocation": {
+    "dense": {
+      "timingMs": {
+        "median": 6.156916999999993,
+        "min": 5.751958000000002,
+        "max": 9.455792000000002,
+        "rounds": 7
+      },
+      "kilnCount": 10,
+      "perSecondKilnUpdates": 72000,
+      "summary": {
+        "fired": 1,
+        "delivered": 1,
+        "onTime": 1,
+        "rejected": 0,
+        "bunkerLeft": 2,
+        "wakes": 30,
+        "ledgerRows": 6
+      }
+    },
+    "scheduled": {
+      "timingMs": {
+        "median": 7.1469160000000045,
+        "min": 7.017875000000004,
+        "max": 14.823500000000024,
+        "rounds": 7
+      },
+      "wakeEvents": 35,
+      "invalidations": 3,
+      "kilnCalculations": 17302,
+      "summary": {
+        "fired": 1,
+        "delivered": 1,
+        "onTime": 1,
+        "rejected": 0,
+        "bunkerLeft": 2,
+        "wakes": 35,
+        "ledgerRows": 9
+      }
+    },
+    "speedup": {
+      "updateReduction": "76.0% 炉级计算量",
+      "timingRatio": 1.161
+    },
+    "curveError": {
+      "accepted": true,
+      "worst": {
+        "maxAbsT": 0.6550000000000011,
+        "kiln": "F1",
+        "meanAbsT": 0.23103539208880683,
+        "I_relErr": 0.0013058501854357044,
+        "crossErr": 1.861203841900533,
+        "boundRatio": 0.11872753758364825
+      },
+      "perKiln": [
+        {
+          "kiln": "F1",
+          "maxAbsT": 0.655,
+          "meanAbsT": 0.231,
+          "I_dense": 1501.961,
+          "I_sched": 1500,
+          "I_relErr": 0.001306,
+          "overDense": 5509,
+          "overSched": 5510.8612038419005,
+          "crossErrSec": 1.861,
+          "discretBound": 0.0842,
+          "quantBound": 5.4326,
+          "aPrioriBound": 5.5168,
+          "boundRatio": 0.119,
+          "adaptSteps": 0,
+          "flags": []
+        },
+        {
+          "kiln": "F2",
+          "maxAbsT": 0,
+          "meanAbsT": 0,
+          "I_dense": 0,
+          "I_sched": 0,
+          "I_relErr": 0,
+          "overDense": null,
+          "overSched": null,
+          "crossErrSec": 0,
+          "discretBound": 0,
+          "quantBound": 0,
+          "aPrioriBound": 0,
+          "boundRatio": 0,
+          "adaptSteps": 0,
+          "flags": []
+        },
+        {
+          "kiln": "F3",
+          "maxAbsT": 0,
+          "meanAbsT": 0,
+          "I_dense": 0,
+          "I_sched": 0,
+          "I_relErr": 0,
+          "overDense": null,
+          "overSched": null,
+          "crossErrSec": 0,
+          "discretBound": 0,
+          "quantBound": 0,
+          "aPrioriBound": 0,
+          "boundRatio": 0,
+          "adaptSteps": 0,
+          "flags": []
+        },
+        {
+          "kiln": "F4",
+          "maxAbsT": 0,
+          "meanAbsT": 0,
+          "I_dense": 0,
+          "I_sched": 0,
+          "I_relErr": 0,
+          "overDense": null,
+          "overSched": null,
+          "crossErrSec": 0,
+          "discretBound": 0,
+          "quantBound": 0,
+          "aPrioriBound": 0,
+          "boundRatio": 0,
+          "adaptSteps": 0,
+          "flags": []
+        },
+        {
+          "kiln": "F5",
+          "maxAbsT": 0,
+          "meanAbsT": 0,
+          "I_dense": 0,
+          "I_sched": 0,
+          "I_relErr": 0,
+          "overDense": null,
+          "overSched": null,
+          "crossErrSec": 0,
+          "discretBound": 0,
+          "quantBound": 0,
+          "aPrioriBound": 0,
+          "boundRatio": 0,
+          "adaptSteps": 0,
+          "flags": []
+        },
+        {
+          "kiln": "F6",
+          "maxAbsT": 0,
+          "meanAbsT": 0,
+          "I_dense": 0,
+          "I_sched": 0,
+          "I_relErr": 0,
+          "overDense": null,
+          "overSched": null,
+          "crossErrSec": 0,
+          "discretBound": 0,
+          "quantBound": 0,
+          "aPrioriBound": 0,
+          "boundRatio": 0,
+          "adaptSteps": 0,
+          "flags": []
+        },
+        {
+          "kiln": "F7",
+          "maxAbsT": 0,
+          "meanAbsT": 0,
+          "I_dense": 0,
+          "I_sched": 0,
+          "I_relErr": 0,
+          "overDense": null,
+          "overSched": null,
+          "crossErrSec": 0,
+          "discretBound": 0,
+          "quantBound": 0,
+          "aPrioriBound": 0,
+          "boundRatio": 0,
+          "adaptSteps": 0,
+          "flags": []
+        },
+        {
+          "kiln": "F8",
+          "maxAbsT": 0,
+          "meanAbsT": 0,
+          "I_dense": 0,
+          "I_sched": 0,
+          "I_relErr": 0,
+          "overDense": null,
+          "overSched": null,
+          "crossErrSec": 0,
+          "discretBound": 0,
+          "quantBound": 0,
+          "aPrioriBound": 0,
+          "boundRatio": 0,
+          "adaptSteps": 0,
+          "flags": []
+        },
+        {
+          "kiln": "F9",
+          "maxAbsT": 0,
+          "meanAbsT": 0,
+          "I_dense": 0,
+          "I_sched": 0,
+          "I_relErr": 0,
+          "overDense": null,
+          "overSched": null,
+          "crossErrSec": 0,
+          "discretBound": 0.05,
+          "quantBound": 0,
+          "aPrioriBound": 0.05,
+          "boundRatio": 0,
+          "adaptSteps": 1446,
+          "flags": []
+        },
+        {
+          "kiln": "F10",
+          "maxAbsT": 0,
+          "meanAbsT": 0,
+          "I_dense": 0,
+          "I_sched": 0,
+          "I_relErr": 0,
+          "overDense": null,
+          "overSched": null,
+          "crossErrSec": 0,
+          "discretBound": 0.05,
+          "quantBound": 0,
+          "aPrioriBound": 0.05,
+          "boundRatio": 0,
+          "adaptSteps": 1446,
+          "flags": []
+        }
+      ]
+    },
+    "coldAccount": [
+      {
+        "kiln": "F1",
+        "t": 1800,
+        "dT": 29.564,
+        "dTfromHeat": 29.564,
+        "qHot": 1986.67,
+        "qCold": 1986.67,
+        "residual": 3.87e-12
+      }
+    ],
+    "ledgerKinds": [
+      "PRESSURE",
+      "INVALIDATE",
+      "SUPPLY",
+      "IGNITE",
+      "COLD",
+      "DELIVER"
+    ],
+    "markedInputs": []
+  }
+}

@@ -7,7 +7,10 @@
   "scripts": {
     "start": "node server.js",
     "serve:py": "python3 -m http.server 8080",
-    "test": "node test/engine.check.mjs",
+    "test": "node test/engine.check.mjs && node test/allocation.check.mjs",
+    "test:kiln": "node test/engine.check.mjs",
+    "test:alloc": "node test/allocation.check.mjs",
+    "bench:alloc": "node test/allocation.bench.mjs",
     "verify:curve": "python3 reference/verify_curve.py"
   },
   "engines": {
